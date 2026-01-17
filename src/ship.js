@@ -1,4 +1,4 @@
-export default function createShip(length){
+function createShip(length){
     let hits = 0;
 
     const hit = () => {

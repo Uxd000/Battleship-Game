@@ -1,6 +1,6 @@
-import createPlayer from "./player";
+const createPlayer = require("./player");
 
-export default function createGameController(){
+function createGameController(){
 
     let player;
     let computer;
@@ -56,3 +56,5 @@ export default function createGameController(){
         getState,
     };
 }
+
+module.exports = createGameController;

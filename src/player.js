@@ -1,6 +1,6 @@
-import createGameBoard from "./gameboard";
+const createGameBoard = require("./gameboard");
 
-export default function createPlayer(type) {
+function createPlayer(type) {
   const gameboard = createGameBoard();
   const attack = (coord, enemyBoard) => {
     enemyBoard.receiveAttack(coord);
@@ -30,4 +30,4 @@ export default function createPlayer(type) {
   };
 }
 
-
+module.exports = createPlayer;
