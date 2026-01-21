@@ -1,10 +1,12 @@
-import createGameController from "./gameController";
+import "./style.css";
+import { initGame } from "./gameController";
 
-const game = createGameController();
+if (!document.getElementById("content")) {
+  const content = document.createElement("div");
+  content.id = "content";
+  document.body.appendChild(content);
+}
 
-game.startGame();
-
-console.log(game.getState);
-
-game.playerAttack([1,0]);
-console.log(game.getState());
+document.addEventListener("DOMContentLoaded", () => {
+  initGame();
+});

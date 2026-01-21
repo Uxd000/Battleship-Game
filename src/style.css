@@ -1,0 +1,100 @@
+:root {
+  --bg-color: #f0f4f8;
+  --text-color: #333;
+  --board-bg: #fff;
+  --cell-border: #dde1e7;
+  --accent-color: #3b82f6;
+  --hit-color: #ef4444;
+  --miss-color: #94a3b8;
+  --ship-color: #10b981;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+h1 { margin-bottom: 0.5rem; }
+
+#game-info {
+  margin: 1rem 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  height: 1.5rem;
+}
+
+.container {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(10, 35px);
+  grid-template-rows: repeat(10, 35px);
+  gap: 2px;
+  background-color: var(--board-bg);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.cell {
+  width: 35px;
+  height: 35px;
+  background-color: #e2e8f0;
+  border: 1px solid var(--cell-border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: crosshair;
+  font-size: 1.2rem;
+  user-select: none;
+}
+
+.cell.ship { background-color: var(--ship-color); }
+.cell.hit { background-color: var(--hit-color); color: white; }
+.cell.miss { background-color: var(--miss-color); color: white; }
+.cell.preview-valid { background-color: rgba(16, 185, 129, 0.5); }
+.cell.preview-invalid { background-color: rgba(239, 68, 68, 0.5); }
+
+#controls {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+#rotate-btn {
+  padding: 5px 10px;    
+  font-size: 0.9rem;   
+  background-color: #64748b; 
+}
+
+button:hover { opacity: 0.9; }
+button:disabled { background-color: #ccc; cursor: not-allowed; }
+
+.hidden { display: none !important; }
